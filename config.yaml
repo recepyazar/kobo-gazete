@@ -1,0 +1,38 @@
+# Gazetenin ayarları. Bölüm ekle, sil, sırasını değiştir.
+baslik: "Sabah Gazetesi"
+model: claude-sonnet-5-6     # daha ucuz: claude-haiku-5-5
+saat_dilimi: Europe/Istanbul
+
+bolumler:
+  - ad: "Gündem"
+    en_fazla: 8
+    saat: 26                 # son kaç saatin haberleri
+    not: >                   # Claude'a editör notu (anahtar yoksa kullanılmaz)
+      Günün önemli haberleri. Tarafsız yaz, tartışmalı iddiaları kime ait olduğunu
+      belirterek aktar. Magazin ve üçüncü sayfa haberlerini atla.
+    kaynaklar:
+      - {ad: "AA", url: "https://www.aa.com.tr/tr/rss/default?cat=guncel"}
+      - {ad: "Habertürk", url: "https://www.haberturk.com/rss"}
+      - {ad: "Medyascope", url: "https://medyascope.tv/feed/"}
+
+  - ad: "Spor"
+    en_fazla: 6
+    saat: 26
+    not: "Önemli spor haberleri. Maç sonuçlarında skoru yaz, söylentiyi söylenti olarak belirt."
+    kaynaklar:
+      - {ad: "AA Spor", url: "https://www.aa.com.tr/tr/rss/default?cat=spor"}
+      - {ad: "TRT Haber Spor", url: "https://www.trthaber.com/spor_articles.rss"}
+
+  - ad: "Kültür ve Sanat"
+    en_fazla: 5
+    saat: 40
+    kaynaklar:
+      - {ad: "AA Kültür", url: "https://www.aa.com.tr/tr/rss/default?cat=kultur"}
+
+  # RSS yerine web araması kullanan bölüm örneği. API anahtarı ister, en pahalı bölüm budur.
+  # - ad: "Şehrimde Etkinlik"
+  #   tur: arama
+  #   gunler: [pazartesi, persembe]
+  #   en_fazla: 8
+  #   en_fazla_arama: 5
+  #   not: "Önümüzdeki 10 günde Ankara'daki tiyatro ve konserler. Tarih ve mekân yaz."
