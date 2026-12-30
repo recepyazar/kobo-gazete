@@ -14,14 +14,15 @@ Runs entirely on GitHub Actions and Pages. The interface and prompts are in Turk
 2. Yeni repoda **Settings > Pages > Source: GitHub Actions**.
 3. `config.yaml` dosyasını düzenle: bölümler, kaynaklar, başlık.
 4. **Actions > Sabah Gazetesi > Run workflow** ile ilk sayıyı bas. Sonrası her sabah
-   otomatik (06:17 Türkiye saati; GitHub gecikebilir).
+   otomatik (gece 02:17-06:17 arası üç deneme; GitHub gecikebilir).
 
 ### İsteğe bağlı: Claude ile özet
 
-Anahtar yoksa gazete başlık ve kısa RSS metniyle basılır, ücretsizdir. Birleştirilmiş
-özetler için **Settings > Secrets and variables > Actions** altına `ANTHROPIC_API_KEY`
-adıyla bir Claude API anahtarı ekle. Kullanım ücretlidir; Console'da düşük bir harcama
-limiti koy. Anahtarı hiçbir dosyaya yazma.
+Claude aboneliğin varsa API anahtarı gerekmez. Bilgisayarında `claude setup-token` çalıştır,
+çıkan anahtarı **Settings > Secrets and variables > Actions** altına
+`CLAUDE_CODE_OAUTH_TOKEN` adıyla ekle. Kullanım abonelik limitinden düşer, anahtar bir yıl
+geçerlidir. Anahtar yoksa ya da limit dolmuşsa gazete özetsiz basılır. Anahtarı hiçbir
+dosyaya yazma.
 
 ## E-kitap okuyucudan erişim
 

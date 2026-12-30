@@ -1,38 +1,79 @@
 # Gazetenin ayarları. Bölüm ekle, sil, sırasını değiştir.
+# karisik: true -> her konudan haber veren kaynak; yalnızca Claude ayıklarken kullanılır.
 baslik: "Sabah Gazetesi"
-model: claude-sonnet-5-6     # daha ucuz: claude-haiku-5-5
+model: claude-sonnet-5-6     # daha hafif: claude-haiku-5-5
 saat_dilimi: Europe/Istanbul
 
 bolumler:
-  - ad: "Gündem"
+  - ad: "Türkiye"
     en_fazla: 8
     saat: 26                 # son kaç saatin haberleri
-    not: >                   # Claude'a editör notu (anahtar yoksa kullanılmaz)
-      Günün önemli haberleri. Tarafsız yaz, tartışmalı iddiaları kime ait olduğunu
-      belirterek aktar. Magazin ve üçüncü sayfa haberlerini atla.
+    not: >                   # Claude'a editör notu
+      Türkiye'nin siyasi gündemi ve ülkeyi etkileyen önemli gelişmeler (ekonomi, hukuk,
+      eğitim, afet dahil). Yalnızca yurt dışını ilgilendiren haberleri alma, onların ayrı
+      bölümü var. Tarafsız yaz, tartışmalı iddiaları kime ait olduğunu belirterek aktar.
+      Magazin, üçüncü sayfa, "açık mı, kaçta" tarzı tıklama haberlerini atla.
     kaynaklar:
+      - {ad: "Gazete Oksijen", url: "https://gazeteoksijen.com/export/rss"}
+      - {ad: "BBC Türkçe", url: "https://feeds.bbci.co.uk/turkce/rss.xml"}
       - {ad: "AA", url: "https://www.aa.com.tr/tr/rss/default?cat=guncel"}
-      - {ad: "Habertürk", url: "https://www.haberturk.com/rss"}
+      - {ad: "Diken", url: "https://www.diken.com.tr/feed/"}
       - {ad: "Medyascope", url: "https://medyascope.tv/feed/"}
 
-  - ad: "Spor"
-    en_fazla: 6
+  - ad: "Dünya"
+    en_fazla: 7
     saat: 26
-    not: "Önemli spor haberleri. Maç sonuçlarında skoru yaz, söylentiyi söylenti olarak belirt."
+    not: >
+      Dünya siyasetinin en önemli gelişmeleri. Yalnızca Türkiye'nin iç gündemi olan haberleri
+      alma. Tarafsız yaz, iddiaları kime ait olduğunu belirterek aktar.
     kaynaklar:
+      - {ad: "Gazete Oksijen", url: "https://gazeteoksijen.com/export/rss", karisik: true}
+      - {ad: "BBC Türkçe", url: "https://feeds.bbci.co.uk/turkce/rss.xml", karisik: true}
+      - {ad: "DW Türkçe", url: "https://rss.dw.com/rdf/rss-tur-all", karisik: true}
+      - {ad: "Euronews", url: "https://tr.euronews.com/rss"}
+      - {ad: "AA Dünya", url: "https://www.aa.com.tr/tr/rss/default?cat=dunya"}
+
+  - ad: "Teknoloji"
+    en_fazla: 6
+    saat: 30
+    not: >
+      Önemli teknoloji, yapay zekâ, çip ve bilim haberleri. İndirim, kampanya, oyun fırsatı,
+      telefon söylentisi ve ürün reklamı gibi haberleri atla.
+    kaynaklar:
+      - {ad: "Webrazzi", url: "https://webrazzi.com/feed/"}
+      - {ad: "DonanımHaber", url: "https://www.donanimhaber.com/rss/tum/"}
+      - {ad: "Ars Technica", url: "https://feeds.arstechnica.com/arstechnica/index"}
+      - {ad: "AA Bilim Teknoloji", url: "https://www.aa.com.tr/tr/rss/default?cat=bilim-teknoloji"}
+
+  - ad: "Spor"
+    en_fazla: 7
+    saat: 26
+    not: >
+      Ağırlık futbolda. Diğer sporlardan yalnızca gerçekten önemli olanları al (şampiyonluk,
+      madalya, milli takım, büyük turnuva). Maç sonuçlarında skoru yaz, transfer söylentisini
+      söylenti olarak belirt.
+    kaynaklar:
+      - {ad: "NTV Spor", url: "https://www.ntvspor.net/rss/anasayfa"}
       - {ad: "AA Spor", url: "https://www.aa.com.tr/tr/rss/default?cat=spor"}
       - {ad: "TRT Haber Spor", url: "https://www.trthaber.com/spor_articles.rss"}
 
-  - ad: "Kültür ve Sanat"
-    en_fazla: 5
-    saat: 40
+  - ad: "Kültür, Sinema, Tiyatro"
+    en_fazla: 4
+    saat: 48
+    not: >
+      Az ve öz: yeni filmler, tiyatro oyunları, sergiler, kitaplar. Ünlü magazini, liste
+      haberi ve resmi açıklama haberlerini atla.
     kaynaklar:
+      - {ad: "Gazete Oksijen", url: "https://gazeteoksijen.com/export/rss", karisik: true}
+      - {ad: "Beyazperde", url: "https://www.beyazperde.com/rss/haberler.xml"}
       - {ad: "AA Kültür", url: "https://www.aa.com.tr/tr/rss/default?cat=kultur"}
 
-  # RSS yerine web araması kullanan bölüm örneği. API anahtarı ister, en pahalı bölüm budur.
-  # - ad: "Şehrimde Etkinlik"
-  #   tur: arama
-  #   gunler: [pazartesi, persembe]
-  #   en_fazla: 8
-  #   en_fazla_arama: 5
-  #   not: "Önümüzdeki 10 günde Ankara'daki tiyatro ve konserler. Tarih ve mekân yaz."
+  # RSS yerine web araması kullanan bölüm; Claude olmadan basılmaz.
+  - ad: "İstanbul'da Etkinlik"
+    tur: arama
+    gunler: [pazartesi, persembe]
+    en_fazla: 8
+    en_fazla_arama: 6
+    not: >
+      Önümüzdeki 10 günde İstanbul'da katılınabilecek tiyatro, konser, sergi, festival ve
+      söyleşiler ile bu hafta vizyona giren filmler. Tarih, semt ve mekân yaz.
